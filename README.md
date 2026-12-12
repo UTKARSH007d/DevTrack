@@ -31,6 +31,7 @@ DevTrack is a full-stack project and task management application built using the
 - Mongoose
 - JWT
 - bcryptjs
+- express-rate-limit
 
 **Development Tools**
 - Visual Studio Code
@@ -42,7 +43,7 @@ DevTrack is a full-stack project and task management application built using the
 ## Project Structure
 
 ```text
-Devtrack/
+DevTrack/
 ├── client/
 │   └── src/
 │       ├── api/
@@ -58,6 +59,7 @@ Devtrack/
 │   ├── routers/
 │   └── server.js
 │
+├── screenshots/
 ├── .gitignore
 └── package.json
 ```
@@ -68,7 +70,7 @@ Devtrack/
 
 ```bash
 git clone https://github.com/UTKARSH007d/DevTrack.git
-cd Devtrack
+cd DevTrack
 ```
 
 ### 2. Install dependencies
@@ -108,9 +110,8 @@ From the root directory:
 npm run dev
 ```
 
-Frontend: http://localhost:5173
-
-Backend: http://localhost:5000
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5000
 
 ## API Endpoints
 
@@ -144,67 +145,170 @@ Backend: http://localhost:5000
 
 Protected endpoints require a valid JWT Bearer token.
 
-## Security and Validation
+## Application Workflow
 
-- Passwords are hashed using bcrypt before being stored.
-- JWT tokens protect authenticated routes.
-- Project and task operations are restricted to their owners.
-- Backend validation prevents invalid project and task data.
-- Unauthorized requests are rejected.
-- JWT_SECRET is validated during server startup to ensure it is configured and sufficiently long.
-- JWT_SECRET is validated during server startup to ensure it is configured and contains at least 32 characters.
-- Authentication endpoints use express-rate-limit to restrict excessive registration and login attempts to 10 requests per IP within a 15-minute window.
-## AI-Assisted Development – Code0
+1. A new user registers through the registration page.
+2. The user logs in and receives a JWT authentication token.
+3. The frontend attaches the token to requests sent to protected backend APIs.
+4. The authenticated user can create and manage projects.
+5. Tasks can be created under projects, assigned priorities, given due dates, and updated as work progresses.
+6. The dashboard displays an overview of project and task progress.
+7. When a project is deleted, its associated tasks are also deleted.
 
-Code0 was used during development to assist with code understanding and review.
-
-Activities performed:
-
-1. **Architecture Understanding:** Used Code0 to analyze the project structure and understand how the frontend, backend, models, controllers, and routes are organized. Independently verified the file structure.
-2. **User Model Review:** Used Code0 to review the User model and its validation and password-hashing implementation. Independently checked the implementation.
-### Activity 3: Authentication and Security Review
-
-**What Code0 helped with:**
-- Reviewed the complete authentication flow, including registration, login, password hashing, JWT generation, and token verification.
-- Identified potential security improvements, including JWT secret validation, login rate limiting, middleware error handling, and CORS restrictions.
-- Confirmed the implementation of bcrypt password hashing, protected routes, and user-specific resource access.
-
-**What I independently verified:**
-- Checked the User model and bcrypt password-hashing implementation.
-- Tested successful registration and login.
-- Verified that duplicate email addresses and invalid credentials are rejected.
-- Tested protected routes with missing, invalid, and valid JWT tokens.
-- Tested that one user cannot access another user's projects.
-
-**Outcome:**
-The review confirmed that the authentication flow is suitable for the MVP. It also provided a list of security improvements to consider before production deployment.
-
-Additional Code0 activities and their outcomes will be documented as development progresses.
-
-- Reviewed the JWT configuration finding and independently tested startup validation with a missing and restored JWT_SECRET.
-- Independently implemented and tested JWT secret startup validation and authentication rate limiting.
-- Verified that the server rejects missing or weak JWT secrets and that normal login works after the rate-limit cooldown.
-## Future Improvements
-
-- Team collaboration and shared projects.
-- Task comments and attachments.
-- Notifications and reminders.
-- Advanced project analytics.
-
-## Author
-
-Developed as a full-stack development project using the MERN stack.
+All project and task operations are restricted to the authenticated user's own resources.
 
 ## Application Screenshots
 
-### Login Page
-![DevTrack Login](screenshots/login.png)
+The following screenshots demonstrate the main features and workflows of DevTrack. Click on any screenshot to view it in full size.
 
-### Dashboard
-![DevTrack Dashboard](screenshots/dashboard.png)
+### 1. User Authentication
 
-### Project Management
-![Project Management](screenshots/project-management.png)
+<table>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/register.png">
+<img src="screenshots/register.png" alt="DevTrack Registration Page" width="100%">
+</a>
+</td>
+<td width="55%">
+**Registration Page**
 
-### Task Management
-![Task Management](screenshots/task-management.png)
+Allows new users to create an account by entering their name, email address, and password.
+</td>
+</tr>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/login.png">
+<img src="screenshots/login.png" alt="DevTrack Login Page" width="100%">
+</a>
+</td>
+<td width="55%">
+**Login Page**
+
+Allows registered users to securely log in and access their projects and tasks.
+</td>
+</tr>
+</table>
+
+### 2. Dashboard
+
+<table>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/dashboard.png">
+<img src="screenshots/dashboard.png" alt="DevTrack Dashboard" width="100%">
+</a>
+</td>
+<td width="55%">
+**Dashboard Overview**
+
+Provides a centralized view of projects and tasks, including project statistics, task counts, and overall progress.
+</td>
+</tr>
+</table>
+
+### 3. Project Management
+
+<table>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/project-management.png">
+<img src="screenshots/project-management.png" alt="DevTrack Project Management" width="100%">
+</a>
+</td>
+<td width="55%">
+**Project Management**
+
+Displays the user's projects and provides options to create, view, manage, and delete projects.
+</td>
+</tr>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/project-edit.png">
+<img src="screenshots/project-edit.png" alt="DevTrack Edit Project" width="100%">
+</a>
+</td>
+<td width="55%">
+**Edit Project**
+
+Allows users to update existing project information.
+</td>
+</tr>
+</table>
+
+### 4. Task Management
+
+<table>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/task-management.png">
+<img src="screenshots/task-management.png" alt="DevTrack Task Management" width="100%">
+</a>
+</td>
+<td width="55%">
+**Task Management**
+
+Displays tasks and their details, including task status, priority, and due dates.
+</td>
+</tr>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/task-create.png">
+<img src="screenshots/task-create.png" alt="DevTrack Create Task" width="100%">
+</a>
+</td>
+<td width="55%">
+**Create Task**
+
+Allows users to create tasks, associate them with projects, set priorities, and specify due dates.
+</td>
+</tr>
+</table>
+
+### 5. Project Deletion
+
+<table>
+<tr>
+<td width="45%" align="center">
+<a href="screenshots/delete-confirmation.png">
+<img src="screenshots/delete-confirmation.png" alt="DevTrack Delete Confirmation" width="100%">
+</a>
+</td>
+<td width="55%">
+**Delete Confirmation**
+
+Displays a confirmation before deleting a project. Deleting a project also removes its associated tasks.
+</td>
+</tr>
+</table>
+
+## Security and Validation
+
+- Passwords are hashed using bcryptjs before being stored in the database.
+- JWT tokens protect authenticated routes.
+- Authentication middleware verifies tokens and identifies the logged-in user.
+- Project and task operations are restricted to their respective owners.
+- Backend validation prevents invalid project and task data.
+- Unauthorized requests are rejected.
+- JWT_SECRET is validated during server startup and must contain at least 32 characters.
+- Authentication endpoints use express-rate-limit to restrict excessive registration and login attempts to 10 requests per IP within a 15-minute window.
+- Environment variables are used to manage sensitive configuration.
+
+## Testing and Validation
+
+The following checks were performed during development:
+
+- Tested user registration and login.
+- Verified duplicate email and invalid login handling.
+- Tested protected routes with missing, invalid, and valid JWT tokens.
+- Verified that users cannot access another user's projects.
+- Tested project and task creation, updating, and deletion.
+- Verified that deleting a project also deletes its associated tasks.
+- Checked that updated data persists after refreshing the application.
+- Tested authentication rate limiting.
+- Verified server startup validation for JWT_SECRET.
+- Tested API responses and database operations.
+
+## AI-Assisted Development – Code0
+
+Code0 was used during development to assist with code understanding, implementation review, and security analysis
