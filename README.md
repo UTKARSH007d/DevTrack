@@ -311,4 +311,85 @@ The following checks were performed during development:
 
 ## AI-Assisted Development – Code0
 
-Code0 was used during development to assist with code understanding, implementation review, and security analysis
+Code0 was used during development to assist with code understanding, implementation review, debugging, and security analysis. It helped me understand the existing codebase, identify potential improvements, and review important parts of the application. I independently verified the suggestions and tested the relevant functionality before considering the work complete.
+
+### Activity 1: Architecture Understanding
+
+**What Code0 helped with:**
+- Analyzed the overall project structure and explained how the frontend, backend, models, controllers, middleware, and routes are organized.
+- Helped understand the responsibilities of different components and how they interact with each other.
+- Explained the flow of API requests between the React frontend and Express backend.
+
+**What I independently verified:**
+- Inspected the project folder structure.
+- Traced frontend API requests to their corresponding backend routes and controllers.
+- Checked how the backend communicates with MongoDB through Mongoose.
+
+**Outcome:**
+
+Developed a clearer understanding of the application's architecture, component responsibilities, and frontend-backend communication.
+
+### Activity 2: User Model Review
+
+**What Code0 helped with:**
+- Reviewed the User model and explained its schema structure.
+- Analyzed the validation rules for user information.
+- Reviewed the password-hashing implementation using bcryptjs.
+- Suggested areas where input validation and password security could be improved.
+
+**What I independently verified:**
+- Inspected the User model and its validation rules.
+- Checked the password-hashing implementation.
+- Verified that passwords are stored as hashed values rather than plain text.
+- Tested user registration and checked the corresponding database record.
+
+**Outcome:**
+
+Improved my understanding of Mongoose schemas, data validation, password hashing, and secure user data storage.
+
+### Activity 3: Authentication and Security Review
+
+**What Code0 helped with:**
+- Reviewed the complete authentication flow, including registration, login, password hashing, JWT generation, and token verification.
+- Analyzed the authentication middleware and protected API routes.
+- Identified potential security improvements, including JWT secret validation, login rate limiting, middleware error handling, and CORS restrictions.
+- Helped analyze how user-specific resource access is implemented.
+
+**What I independently verified:**
+- Checked the User model and bcrypt password-hashing implementation.
+- Tested successful registration and login.
+- Verified that duplicate email addresses and invalid credentials are rejected.
+- Tested protected routes with missing, invalid, and valid JWT tokens.
+- Tested that one user cannot access another user's projects.
+- Reviewed the JWT configuration finding and independently tested server startup validation with a missing and restored JWT_SECRET.
+- Independently implemented and tested JWT secret startup validation.
+- Independently implemented authentication rate limiting using express-rate-limit.
+- Verified that the server rejects missing or weak JWT secrets.
+- Tested the authentication rate limit and verified that normal login works after the cooldown.
+
+**Outcome:**
+
+The review helped identify security improvements in the authentication system. Based on the findings, I independently implemented JWT secret startup validation and authentication rate limiting and tested both to verify their expected behavior.
+
+### Overall Learning from Code0
+
+Using Code0 during development helped me:
+- Understand unfamiliar parts of the codebase more efficiently.
+- Review existing implementations and identify potential issues.
+- Improve my understanding of authentication, database models, middleware, and API workflows.
+- Use AI-generated suggestions as guidance while independently inspecting, implementing, and testing the actual code.
+
+Code0 supported the development process, but implementation decisions and functional verification were performed independently.
+
+## Known Limitations
+
+- Password reset and email verification are not currently implemented.
+- Team collaboration and multi-user project sharing are not supported.
+- The application is currently configured for local development and has not been deployed to a production hosting environment.
+- Advanced features such as notifications, reminders, and project analytics are not included.
+
+These features may be considered for future improvements.
+
+## Author
+
+Developed as a full-stack development project using the MERN stack.
